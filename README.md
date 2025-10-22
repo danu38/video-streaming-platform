@@ -196,7 +196,37 @@ cd ../frontend
 npm install
 ```
 
-### 4️⃣ Start the Application
+### 4️⃣ Configure FFmpeg Path (If Not in System PATH)
+
+If FFmpeg is **not** in your system PATH, you need to configure it:
+
+1. **Copy the environment file:**
+   ```bash
+   cd ../backend
+   cp .env.example .env
+   ```
+
+2. **Edit `.env` file** and set your FFmpeg paths:
+
+   **Windows Example:**
+   ```bash
+   FFMPEG_PATH=C:\ffmpeg\bin\ffmpeg.exe
+   FFPROBE_PATH=C:\ffmpeg\bin\ffprobe.exe
+   ```
+
+   **Linux/Mac Example:**
+   ```bash
+   FFMPEG_PATH=/usr/local/bin/ffmpeg
+   FFPROBE_PATH=/usr/local/bin/ffprobe
+   ```
+
+3. **Find your FFmpeg location:**
+   - **Windows**: Check where you extracted FFmpeg (look for `ffmpeg.exe` and `ffprobe.exe`)
+   - **Linux/Mac**: Run `which ffmpeg` and `which ffprobe`
+
+> **💡 Tip:** If FFmpeg is in your system PATH, you can skip this step or leave the `.env` file empty!
+
+### 5️⃣ Start the Application
 
 **Terminal 1 - Backend Server:**
 ```bash

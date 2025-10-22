@@ -2,6 +2,34 @@ const ffmpeg = require('fluent-ffmpeg');
 const path = require('path');
 const fs = require('fs');
 
+// Configure FFmpeg paths from environment variables (if provided)
+// If not provided, it will use system PATH
+if (process.env.FFMPEG_PATH) {
+  const ffmpegPath = process.env.FFMPEG_PATH;
+  if (fs.existsSync(ffmpegPath)) {
+    ffmpeg.setFfmpegPath(ffmpegPath);
+    console.log('✓ Using custom FFmpeg path:', ffmpegPath);
+  } else {
+    console.warn('⚠ FFmpeg path specified but not found:', ffmpegPath);
+    console.warn('  Falling back to system PATH');
+  }
+} else {
+  console.log('✓ Using FFmpeg from system PATH');
+}
+
+if (process.env.FFPROBE_PATH) {
+  const ffprobePath = process.env.FFPROBE_PATH;
+  if (fs.existsSync(ffprobePath)) {
+    ffmpeg.setFfprobePath(ffprobePath);
+    console.log('✓ Using custom FFprobe path:', ffprobePath);
+  } else {
+    console.warn('⚠ FFprobe path specified but not found:', ffprobePath);
+    console.warn('  Falling back to system PATH');
+  }
+} else {
+  console.log('✓ Using FFprobe from system PATH');
+}
+
 class TranscodingService {
   constructor(io) {
     this.io = io;
