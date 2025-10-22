@@ -1,313 +1,591 @@
-# Video Streaming Platform
+<div align="center">
 
-A full-stack video transcoding and streaming platform built with React, Node.js, FFmpeg, and HLS (HTTP Live Streaming).
+# 🎥 Video Streaming Platform
 
-## Features
+### Adaptive video streaming platform using FFmpeg, HLS/DASH, and CDN delivery with optional DRM support
 
-- **Video Upload**: Drag-and-drop interface with support for multiple video formats
-- **Multi-Resolution Transcoding**: Automatic transcoding to 360p, 480p, 720p, and 1080p
-- **HLS Streaming**: Adaptive bitrate streaming using HLS protocol
-- **Real-Time Progress**: WebSocket-based live updates during transcoding
-- **Interactive Player**: Custom video player with quality selection and statistics
-- **Playback Analytics**: Display buffer length, bitrate, resolution, and dropped frames
+**Upload videos, auto-transcode to multiple bitrates, and stream seamlessly across devices**
 
-## Tech Stack
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/badge/Node.js-v14+-green.svg)](https://nodejs.org/)
+[![React](https://img.shields.io/badge/React-18.0+-blue.svg)](https://reactjs.org/)
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-Required-red.svg)](https://ffmpeg.org/)
+
+[Features](#-features) • [Demo](#-demo) • [Installation](#-installation) • [Usage](#-usage-guide) • [Architecture](#-how-it-works) • [API](#-api-endpoints)
+
+</div>
+
+---
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 🎬 Video Processing
+- **Drag & Drop Upload** - Intuitive interface for video uploads
+- **Multi-Format Support** - MP4, AVI, MKV, MOV, WMV, FLV, WEBM
+- **Auto-Transcoding** - Automatic conversion to 360p, 480p, 720p, 1080p
+- **HLS Packaging** - Adaptive bitrate streaming with segmentation
+- **Real-Time Progress** - Live transcoding status via WebSocket
+
+</td>
+<td width="50%">
+
+### 📺 Streaming & Playback
+- **Adaptive Streaming** - HLS protocol with bandwidth detection
+- **Quality Selection** - Manual or automatic quality switching
+- **Cross-Device Support** - Works on desktop, mobile, and tablets
+- **Playback Statistics** - Real-time buffer, bitrate, FPS monitoring
+- **Custom Player** - Built with hls.js for optimal performance
+
+</td>
+</tr>
+</table>
+
+### 🚀 Platform Capabilities
+- ✅ **Multi-Bitrate Encoding** - Optimized for different network speeds
+- ✅ **WebSocket Integration** - Real-time job progress updates
+- ✅ **Job Management** - Track, monitor, and manage multiple transcoding jobs
+- ✅ **RESTful API** - Complete backend API for integration
+- ✅ **Responsive UI** - Modern React interface with beautiful styling
+- 🔜 **DASH Support** - Coming soon
+- 🔜 **DRM Integration** - Optional DRM support (roadmap)
+- 🔜 **CDN Delivery** - CloudFront/Cloudflare integration (roadmap)
+
+---
+
+## 📸 Demo
+
+> **Note**: Add screenshots or GIFs of your application here
+
+<details>
+<summary>Click to view screenshots</summary>
+
+### Upload Interface
+![Upload Interface](docs/screenshots/upload.png)
+*Drag and drop interface with real-time upload progress*
+
+### Job Management
+![Job Management](docs/screenshots/jobs.png)
+*Real-time transcoding progress and job monitoring*
+
+### Video Player
+![Video Player](docs/screenshots/player.png)
+*Adaptive streaming player with quality selection and statistics*
+
+</details>
+
+---
+
+## 🛠️ Tech Stack
+
+<table>
+<tr>
+<td width="50%" valign="top">
 
 ### Backend
-- **Node.js** with Express
-- **FFmpeg** for video transcoding
-- **fluent-ffmpeg** for FFmpeg control
-- **Socket.IO** for real-time updates
-- **Multer** for file uploads
+- ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white) **Express** - Web framework
+- ![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat&logo=ffmpeg&logoColor=white) **FFmpeg** - Video transcoding
+- ![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat&logo=socket.io&logoColor=white) **Socket.IO** - Real-time communication
+- **fluent-ffmpeg** - FFmpeg wrapper
+- **Multer** - File upload handling
+
+</td>
+<td width="50%" valign="top">
 
 ### Frontend
-- **React** for UI
-- **hls.js** for HLS playback
-- **Socket.IO Client** for real-time updates
-- **Axios** for HTTP requests
+- ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black) **React 18** - UI framework
+- **hls.js** - HLS video playback
+- **Axios** - HTTP client
+- **Socket.IO Client** - WebSocket client
+- **CSS3** - Custom styling
 
-## Prerequisites
+</td>
+</tr>
+</table>
 
-Before running this application, make sure you have the following installed:
+### Streaming Technology
+- **HLS (HTTP Live Streaming)** - Primary adaptive streaming protocol
+- **M3U8 Playlists** - Master and variant playlists
+- **MPEG-TS Segments** - 4-second video chunks
+- **H.264 Codec** - Video encoding
+- **AAC Codec** - Audio encoding
 
-1. **Node.js** (v14 or higher)
-   - Download from: https://nodejs.org/
+---
 
-2. **FFmpeg**
-   - **Windows**:
-     - Download from https://ffmpeg.org/download.html
-     - Extract and add to PATH environment variable
-     - Or use Chocolatey: `choco install ffmpeg`
+## 📋 Prerequisites
 
-   - **macOS**:
-     ```bash
-     brew install ffmpeg
-     ```
+Before running this application, ensure you have the following installed:
 
-   - **Linux**:
-     ```bash
-     sudo apt-get install ffmpeg
-     ```
+| Requirement | Version | Installation |
+|------------|---------|--------------|
+| **Node.js** | v14+ | [Download](https://nodejs.org/) |
+| **npm** | v6+ | Comes with Node.js |
+| **FFmpeg** | Latest | See instructions below ⬇️ |
 
-3. **Verify FFmpeg installation**:
-   ```bash
-   ffmpeg -version
-   ```
+### Installing FFmpeg
 
-## Installation
+<details>
+<summary><b>Windows</b></summary>
 
-### 1. Clone or Navigate to the Project
+**Option 1: Download from gyan.dev (Recommended)**
+1. Visit https://www.gyan.dev/ffmpeg/builds/
+2. Download `ffmpeg-release-essentials.zip`
+3. Extract to `C:\ffmpeg`
+4. Add `C:\ffmpeg\bin` to your PATH environment variable
+5. Verify: Open new terminal and run `ffmpeg -version`
+
+**Option 2: Using Chocolatey**
 ```bash
+choco install ffmpeg
+```
+
+</details>
+
+<details>
+<summary><b>macOS</b></summary>
+
+```bash
+brew install ffmpeg
+```
+
+</details>
+
+<details>
+<summary><b>Linux</b></summary>
+
+**Debian/Ubuntu:**
+```bash
+sudo apt-get update
+sudo apt-get install ffmpeg
+```
+
+**CentOS/RHEL:**
+```bash
+sudo yum install ffmpeg
+```
+
+</details>
+
+**Verify Installation:**
+```bash
+ffmpeg -version
+```
+
+---
+
+## 🚀 Installation
+
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/danu38/video-streaming-platform.git
 cd video-streaming-platform
 ```
 
-### 2. Install Backend Dependencies
+### 2️⃣ Install Backend Dependencies
 ```bash
 cd backend
 npm install
 ```
 
-### 3. Install Frontend Dependencies
+### 3️⃣ Install Frontend Dependencies
 ```bash
 cd ../frontend
 npm install
 ```
 
-## Running the Application
-
-### Option 1: Run Both Servers Separately
+### 4️⃣ Start the Application
 
 **Terminal 1 - Backend Server:**
 ```bash
 cd backend
 npm start
 ```
-The backend will run on http://localhost:5000
+✅ Backend running on **http://localhost:5000**
 
 **Terminal 2 - Frontend Server:**
 ```bash
 cd frontend
 npm start
 ```
-The frontend will run on http://localhost:3000
+✅ Frontend running on **http://localhost:3000**
 
-### Option 2: Run with Nodemon (Development)
-
-**Backend with auto-reload:**
+**Alternative: Development Mode with Auto-Reload**
 ```bash
 cd backend
 npm run dev
 ```
 
-## Usage Guide
+---
 
-### 1. Upload a Video
-- Navigate to the "Upload Video" tab
-- Drag and drop a video file or click "Browse Files"
-- Supported formats: MP4, AVI, MKV, MOV, WMV, FLV, WEBM
-- Maximum file size: 500MB
-- Click "Upload & Transcode"
+## 📖 Usage Guide
 
-### 2. Monitor Progress
-- Switch to the "Jobs" tab to see all transcoding jobs
+### 1️⃣ Upload a Video
+1. Navigate to the **"Upload Video"** tab
+2. Drag and drop a video file or click **"Browse Files"**
+3. Supported formats: `MP4`, `AVI`, `MKV`, `MOV`, `WMV`, `FLV`, `WEBM`
+4. Maximum file size: **500MB**
+5. Click **"Upload & Transcode"**
+
+### 2️⃣ Monitor Progress
+- Switch to the **"Jobs"** tab to see all transcoding jobs
 - Real-time progress updates via WebSocket
-- See current variant being processed (360p, 480p, 720p, 1080p)
+- View current variant being processed (360p, 480p, 720p, 1080p)
+- Track FPS and encoding speed
 
-### 3. Watch the Video
-- Once transcoding is complete, click "Play Video"
-- The player will open with your video
-- Toggle between quality levels
-- View real-time playback statistics
+### 3️⃣ Watch the Video
+1. Once transcoding is complete, click **"Play Video"**
+2. The adaptive player will open with your video
+3. Toggle between quality levels
+4. View real-time playback statistics
 
-### 4. Playback Features
-- **Auto Quality**: Automatically selects the best quality based on bandwidth
-- **Manual Quality Selection**: Choose specific resolution
-- **Statistics Dashboard**: View current resolution, bitrate, buffer length, and dropped frames
-
-## Project Structure
-
-```
-video-streaming-platform/
-├── backend/
-│   ├── server.js                 # Express server with API endpoints
-│   ├── services/
-│   │   └── transcoding.js        # FFmpeg transcoding logic
-│   ├── uploads/                  # Uploaded video files
-│   ├── output/                   # Transcoded video outputs
-│   ├── hls/                      # HLS segments and playlists
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── App.js                # Main application component
-│   │   ├── App.css               # Global styles
-│   │   ├── components/
-│   │   │   ├── VideoUpload.js    # Upload interface
-│   │   │   ├── VideoUpload.css
-│   │   │   ├── VideoPlayer.js    # HLS video player
-│   │   │   ├── VideoPlayer.css
-│   │   │   ├── JobsList.js       # Jobs management
-│   │   │   └── JobsList.css
-│   │   └── index.js
-│   └── package.json
-└── README.md
-```
-
-## API Endpoints
-
-### POST /upload
-Upload a video file for transcoding
-- **Request**: multipart/form-data with 'video' field
-- **Response**: `{ jobId, filename, message }`
-
-### GET /jobs
-Get all transcoding jobs
-- **Response**: Array of job objects
-
-### GET /job/:jobId
-Get specific job status
-- **Response**: Job object with status and progress
-
-### DELETE /job/:jobId
-Delete a job and its files
-- **Response**: `{ message }`
-
-### GET /hls/:jobId/master.m3u8
-Get HLS master playlist for a completed job
-
-## WebSocket Events
-
-### Client → Server
-- None (server broadcasts to all clients)
-
-### Server → Client
-- `job-progress`: Transcoding progress update
-  ```json
-  {
-    "jobId": "job-123",
-    "progress": 45,
-    "currentVariant": "720p",
-    "fps": 30,
-    "speed": "1.2x"
-  }
-  ```
-
-- `job-complete`: Transcoding completed
-  ```json
-  {
-    "jobId": "job-123",
-    "hlsUrl": "/hls/job-123/master.m3u8"
-  }
-  ```
-
-- `job-failed`: Transcoding failed
-  ```json
-  {
-    "jobId": "job-123",
-    "error": "Error message"
-  }
-  ```
-
-## How It Works
-
-### 1. Video Upload
-- User uploads video through the web interface
-- Multer middleware handles file upload to the `uploads/` directory
-- Server creates a new job entry and returns job ID
-
-### 2. Transcoding Process
-- FFmpeg transcodes video into multiple resolutions (360p, 480p, 720p, 1080p)
-- Each resolution is encoded with appropriate bitrate:
-  - 360p: 800 kbps video, 96 kbps audio
-  - 480p: 1400 kbps video, 128 kbps audio
-  - 720p: 2800 kbps video, 128 kbps audio
-  - 1080p: 5000 kbps video, 192 kbps audio
-- HLS segments are created (4-second chunks)
-- Progress updates are sent via WebSocket
-
-### 3. HLS Packaging
-- Each variant gets its own playlist (playlist.m3u8)
-- Master playlist references all variants
-- Client player uses master playlist to enable adaptive streaming
-
-### 4. Streaming
-- hls.js library handles HLS playback in the browser
-- Automatically switches quality based on network conditions
-- Supports manual quality selection
-
-## Troubleshooting
-
-### FFmpeg Not Found
-If you get "FFmpeg not found" errors:
-1. Verify FFmpeg is installed: `ffmpeg -version`
-2. Make sure FFmpeg is in your system PATH
-3. Restart your terminal/command prompt after installation
-
-### Port Already in Use
-If ports 3000 or 5000 are in use:
-- **Backend**: Edit `backend/server.js` and change `PORT` constant
-- **Frontend**: Set `PORT` environment variable before starting
-
-### CORS Errors
-Make sure the backend CORS configuration allows your frontend URL. Check `backend/server.js`:
-```javascript
-app.use(cors()); // Allows all origins in development
-```
-
-### WebSocket Connection Failed
-Ensure both frontend and backend are running. Check Socket.IO configuration in:
-- Frontend: `src/App.js` - `io('http://localhost:5000')`
-- Backend: `server.js` - CORS settings for Socket.IO
-
-### Large File Upload Fails
-Increase the file size limit in `backend/server.js`:
-```javascript
-const upload = multer({
-  storage,
-  limits: { fileSize: 500 * 1024 * 1024 } // Increase this value
-});
-```
-
-## Performance Tips
-
-1. **Video Input**: Use H.264 encoded MP4 for fastest processing
-2. **Resolution**: Transcoding 1080p videos takes significant time
-3. **Concurrent Jobs**: Process one job at a time for best performance
-4. **Disk Space**: Each transcoded video creates multiple files (3-5x original size)
-
-## Future Enhancements
-
-- [ ] DASH (Dynamic Adaptive Streaming over HTTP) support
-- [ ] Cloud storage integration (AWS S3, Google Cloud Storage)
-- [ ] Video thumbnails generation
-- [ ] Progress persistence (resume after server restart)
-- [ ] User authentication
-- [ ] Video metadata editor
-- [ ] Subtitle support
-- [ ] CDN integration (CloudFront, Cloudflare)
-- [ ] Queue management for multiple concurrent jobs
-- [ ] Admin dashboard
-
-## License
-
-MIT License - Feel free to use this project for learning and development.
-
-## Credits
-
-Built with:
-- [FFmpeg](https://ffmpeg.org/) - Video processing
-- [React](https://reactjs.org/) - Frontend framework
-- [Node.js](https://nodejs.org/) - Backend runtime
-- [hls.js](https://github.com/video-dev/hls.js/) - HLS player
-- [Socket.IO](https://socket.io/) - Real-time communication
-
-## Support
-
-For issues or questions:
-1. Check the Troubleshooting section
-2. Verify all prerequisites are installed
-3. Check console logs in both browser and terminal
-4. Ensure FFmpeg is properly installed and accessible
+### 4️⃣ Playback Features
+| Feature | Description |
+|---------|-------------|
+| **Auto Quality** | Automatically selects optimal quality based on bandwidth |
+| **Manual Selection** | Choose specific resolution (360p-1080p) |
+| **Statistics** | Real-time buffer, bitrate, resolution, dropped frames |
+| **Seek Support** | Jump to any part of the video instantly |
+| **Responsive** | Works on desktop, tablet, and mobile devices |
 
 ---
 
-Happy Streaming! 🎥
+## 📁 Project Structure
+
+```
+video-streaming-platform/
+│
+├── 📂 backend/
+│   ├── 🚀 server.js                    # Express server & Socket.IO
+│   ├── 📂 services/
+│   │   └── ⚙️ transcoding.js          # FFmpeg transcoding engine
+│   ├── 📂 uploads/                    # Original uploaded videos
+│   ├── 📂 output/                     # Transcoded outputs
+│   ├── 📂 hls/                        # HLS segments & playlists
+│   │   └── job-xxx/
+│   │       ├── master.m3u8           # Master playlist
+│   │       ├── 360p/, 480p/, 720p/, 1080p/
+│   │       │   ├── playlist.m3u8     # Variant playlist
+│   │       │   └── segment*.ts       # Video segments
+│   └── 📦 package.json
+│
+├── 📂 frontend/
+│   ├── 📂 public/
+│   │   └── index.html
+│   ├── 📂 src/
+│   │   ├── 🎨 App.js                  # Main application
+│   │   ├── 🎨 App.css                 # Global styles
+│   │   ├── 📂 components/
+│   │   │   ├── 📤 VideoUpload.js      # Upload UI
+│   │   │   ├── 📤 VideoUpload.css
+│   │   │   ├── 🎬 VideoPlayer.js      # HLS player
+│   │   │   ├── 🎬 VideoPlayer.css
+│   │   │   ├── 📋 JobsList.js         # Job management
+│   │   │   └── 📋 JobsList.css
+│   │   └── index.js
+│   └── 📦 package.json
+│
+├── 📄 README.md
+├── 🚫 .gitignore
+└── 🦇 start-backend.bat / start-frontend.bat
+```
+
+---
+
+## 🔌 API Endpoints
+
+### Upload Video
+```http
+POST /upload
+Content-Type: multipart/form-data
+```
+**Request Body:** `video` (file)
+**Response:**
+```json
+{
+  "jobId": "job-1234567890",
+  "filename": "video.mp4",
+  "message": "Video uploaded successfully"
+}
+```
+
+### Get All Jobs
+```http
+GET /jobs
+```
+**Response:** Array of job objects
+
+### Get Job Status
+```http
+GET /job/:jobId
+```
+**Response:**
+```json
+{
+  "id": "job-1234567890",
+  "originalName": "video.mp4",
+  "status": "processing",
+  "progress": 45,
+  "currentVariant": "720p",
+  "hlsUrl": "/hls/job-1234567890/master.m3u8"
+}
+```
+
+### Delete Job
+```http
+DELETE /job/:jobId
+```
+**Response:** `{ message: "Job deleted successfully" }`
+
+### Stream Video
+```http
+GET /hls/:jobId/master.m3u8
+```
+**Response:** HLS master playlist (M3U8)
+
+---
+
+## 📡 WebSocket Events
+
+### Server → Client Events
+
+| Event | Description | Payload |
+|-------|-------------|---------|
+| `job-progress` | Real-time transcoding progress | `{ jobId, progress, currentVariant, fps, speed }` |
+| `job-complete` | Job finished successfully | `{ jobId, hlsUrl }` |
+| `job-failed` | Job failed with error | `{ jobId, error }` |
+
+**Example:**
+```javascript
+socket.on('job-progress', (data) => {
+  console.log(`Job ${data.jobId}: ${data.progress}% - Processing ${data.currentVariant}`);
+});
+```
+
+---
+
+## 🔧 How It Works
+
+```mermaid
+graph LR
+    A[User Uploads Video] --> B[Server Receives File]
+    B --> C[FFmpeg Transcoding]
+    C --> D[360p Variant]
+    C --> E[480p Variant]
+    C --> F[720p Variant]
+    C --> G[1080p Variant]
+    D --> H[HLS Packaging]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[Master Playlist]
+    I --> J[Adaptive Streaming]
+    J --> K[Client Player]
+```
+
+### Transcoding Pipeline
+
+#### 1️⃣ **Video Upload**
+- User uploads video via drag-and-drop interface
+- Multer middleware handles multipart file upload
+- File saved to `uploads/` directory
+- Job ID generated and returned to client
+
+#### 2️⃣ **Transcoding Process**
+FFmpeg transcodes video into multiple bitrate variants:
+
+| Resolution | Video Bitrate | Audio Bitrate | Use Case |
+|-----------|---------------|---------------|----------|
+| **360p** | 800 kbps | 96 kbps | Mobile (3G) |
+| **480p** | 1400 kbps | 128 kbps | Mobile (4G) |
+| **720p** | 2800 kbps | 128 kbps | HD Streaming |
+| **1080p** | 5000 kbps | 192 kbps | Full HD |
+
+- H.264 video codec (`libx264`)
+- AAC audio codec
+- 4-second HLS segments
+- GOP size: 48 frames
+- Real-time progress via WebSocket
+
+#### 3️⃣ **HLS Packaging**
+- Each resolution → Variant playlist (`playlist.m3u8`)
+- Master playlist references all variants
+- TS segments created for each chunk
+- Bandwidth info included for adaptive switching
+
+#### 4️⃣ **Adaptive Streaming**
+- `hls.js` library loads master playlist
+- Detects available bandwidth
+- Automatically switches between qualities
+- Manual quality selection supported
+- Buffer management for smooth playback
+
+---
+
+## ❓ Troubleshooting
+
+<details>
+<summary><b>❌ FFmpeg Not Found Error</b></summary>
+
+**Solution:**
+1. Verify FFmpeg is installed: `ffmpeg -version`
+2. Ensure FFmpeg is in your system PATH
+3. Restart terminal after installation
+4. On Windows, check PATH in System Environment Variables
+
+</details>
+
+<details>
+<summary><b>🔌 Port Already in Use</b></summary>
+
+**Backend (Port 5000):**
+Edit `backend/server.js`:
+```javascript
+const PORT = 5001; // Change to available port
+```
+
+**Frontend (Port 3000):**
+```bash
+PORT=3001 npm start
+```
+
+</details>
+
+<details>
+<summary><b>🌐 CORS Errors</b></summary>
+
+Check `backend/server.js` CORS configuration:
+```javascript
+app.use(cors({
+  origin: 'http://localhost:3000' // Update if frontend port changed
+}));
+```
+
+</details>
+
+<details>
+<summary><b>🔗 WebSocket Connection Failed</b></summary>
+
+1. Ensure backend is running on port 5000
+2. Check `frontend/src/App.js`:
+```javascript
+const socket = io('http://localhost:5000'); // Update if port changed
+```
+
+</details>
+
+<details>
+<summary><b>📤 Large File Upload Fails</b></summary>
+
+Increase file size limit in `backend/server.js`:
+```javascript
+const upload = multer({
+  limits: { fileSize: 1000 * 1024 * 1024 } // 1GB
+});
+```
+
+</details>
+
+---
+
+## ⚡ Performance Tips
+
+| Aspect | Recommendation | Impact |
+|--------|---------------|--------|
+| **Input Format** | Use H.264 MP4 files | ⚡ Faster transcoding |
+| **Resolution** | Lower input resolution = faster | ⚡⚡ Much faster |
+| **Concurrent Jobs** | Process one at a time | ⚡⚡⚡ Best performance |
+| **Disk Space** | 3-5x original size needed | 💾 Plan accordingly |
+| **CPU Usage** | FFmpeg is CPU-intensive | 🖥️ Expect high usage |
+
+---
+
+## 🚀 Roadmap & Future Enhancements
+
+### Phase 1 - Streaming Enhancements
+- [ ] **DASH Support** - MPEG-DASH protocol implementation
+- [ ] **DRM Integration** - Widevine, PlayReady, FairPlay
+- [ ] **Subtitle Support** - VTT/SRT subtitle tracks
+- [ ] **Thumbnail Generation** - Video preview thumbnails
+
+### Phase 2 - Infrastructure
+- [ ] **CDN Integration** - CloudFront/Cloudflare support
+- [ ] **Cloud Storage** - AWS S3, Google Cloud Storage
+- [ ] **Queue System** - Redis-based job queue
+- [ ] **Load Balancing** - Multiple transcoding workers
+
+### Phase 3 - Features
+- [ ] **User Authentication** - JWT-based auth
+- [ ] **Video Library** - Personal video collections
+- [ ] **Analytics Dashboard** - View counts, watch time
+- [ ] **Video Editing** - Basic trim, crop, filters
+- [ ] **Progress Persistence** - Resume after restart
+
+### Phase 4 - Optimization
+- [ ] **GPU Acceleration** - NVIDIA NVENC encoding
+- [ ] **Smart Encoding** - Content-aware bitrate selection
+- [ ] **Caching Layer** - Redis caching for metadata
+- [ ] **Database Integration** - PostgreSQL/MongoDB
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** - feel free to use it for learning, development, and production.
+
+```
+MIT License - Copyright (c) 2024
+```
+
+---
+
+## 🙏 Credits & Acknowledgments
+
+Built with amazing open-source technologies:
+
+| Technology | Purpose |
+|-----------|---------|
+| [FFmpeg](https://ffmpeg.org/) | Video transcoding engine |
+| [React](https://reactjs.org/) | Frontend framework |
+| [Node.js](https://nodejs.org/) | Backend runtime |
+| [hls.js](https://github.com/video-dev/hls.js/) | HLS playback library |
+| [Socket.IO](https://socket.io/) | Real-time communication |
+| [Express](https://expressjs.com/) | Web framework |
+
+---
+
+## 📞 Support & Contributing
+
+### 🐛 Found a Bug?
+Open an issue on GitHub with:
+- Description of the problem
+- Steps to reproduce
+- Expected vs actual behavior
+- System info (OS, Node version, FFmpeg version)
+
+### 💡 Feature Requests
+Open a feature request issue describing:
+- The feature you'd like
+- Why it would be useful
+- Possible implementation approach
+
+### 🤝 Contributing
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+---
+
+<div align="center">
+
+### ⭐ Star this repo if you find it helpful!
+
+**Made with ❤️ for the video streaming community**
+
+[Report Bug](https://github.com/danu38/video-streaming-platform/issues) • [Request Feature](https://github.com/danu38/video-streaming-platform/issues) • [Documentation](https://github.com/danu38/video-streaming-platform)
+
+---
+
+**Happy Streaming! 🎥✨**
+
+</div>
