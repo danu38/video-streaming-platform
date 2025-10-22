@@ -58,10 +58,21 @@
 
 ## 📸 Demo
 
-> **Note**: Add screenshots or GIFs of your application here
+### 🎥 Full Demo Video
+
+Watch the complete application walkthrough showing:
+- ✅ Video upload with drag & drop interface
+- ✅ Real-time transcoding progress tracking
+- ✅ Multi-resolution video playback (360p - 1080p)
+- ✅ Adaptive streaming with quality selection
+- ✅ Live playback statistics dashboard
+
+**[📺 Watch Full Demo Video](https://github.com/danu38/video-streaming-platform/releases/tag/demo-v1)** *(86 MB)*
+
+> The demo video shows the entire workflow from uploading a video to watching it with adaptive streaming.
 
 <details>
-<summary>Click to view screenshots</summary>
+<summary>📷 Click to view screenshots</summary>
 
 ### Upload Interface
 ![Upload Interface](docs/screenshots/upload.png)
